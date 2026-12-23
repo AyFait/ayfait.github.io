@@ -196,6 +196,14 @@
     });
   });
 
+  // gallery.html#airvolt opens the AirVolt photos directly
+  if (window.location.hash === "#airvolt") {
+    const airvolt = Array.from(root.querySelectorAll(".gallery-summary")).find(function (button) {
+      return button.textContent.includes("AirVolt");
+    });
+    if (airvolt) airvolt.click();
+  }
+
   prevBtn.addEventListener("click", function () {
     if (activeSection && currentIndex > 0) {
       currentIndex -= 1;
