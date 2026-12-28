@@ -70,7 +70,7 @@
         "15. A typical day at NCCF Sunday service.webp",
         "16. The Rural Rugged Evangelism.webp",
         "17. The NCCF members from my zone.webp",
-        "18. Final biometric for my set.webp",
+        "18. Final biometric capturing for my set.webp",
         "19. A recognition from the CDS President.webp",
         "20. A surprising sendforth with gifts A.webp",
         "21. A surprising sendforth with gifts B.webp",
