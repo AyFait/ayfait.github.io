@@ -47,6 +47,42 @@
         "2. Adv Learning Algorithms Jan 2025.webp",
         "3. Unsupervised Learning - Recommenders - Reinforcement Learning Aug 2024.webp"
       ]
+    },
+    {
+      folderName: "0. My NYSC Journey (2023 - 2024)",
+      folderPath: "gallery/1. nysc journey",
+      plainCaptions: true,
+      files: [
+        "1. Taking the students Basic Science.webp",
+        "2. Engaging the students thoroughly.webp",
+        "3. Was not all work.webp",
+        "4. Sensitizing the students on moral ethics A.webp",
+        "5. Sensitizing the students on moral ethics B.webp",
+        "6. Sensitizing the students on gender equality A.webp",
+        "7. Sensitizing the students on gender equality B.webp",
+        "8. CDS on community awareness.webp",
+        "9. Visiting the orphanage home A.webp",
+        "10. Visiting the orphanage home B.webp",
+        "11. Visiting the eldest woman in the community.webp",
+        "12. The community I served, Obeledu, is big on tradition.webp",
+        "13. My NCCF family.webp",
+        "14. I call them Papa and Mama.webp",
+        "15. A typical day at NCCF Sunday service.webp",
+        "16. The Rural Rugged Evangelism.webp",
+        "17. The NCCF members from my zone.webp",
+        "18. Final biometric for my set.webp",
+        "19. A recognition from the CDS President.webp",
+        "20. A surprising sendforth with gifts A.webp",
+        "21. A surprising sendforth with gifts B.webp",
+        "22. We came, saw, conquered.webp",
+        "23. They call us twins.webp",
+        "24. The two leaders I handed over to.webp",
+        "25. Job well done.webp",
+        "26. State Batch-A Stream-2 yearbook.webp",
+        "27. CDS recognition.webp",
+        "28. PPA recognition.webp",
+        "29. The Certificate.webp"
+      ]
     }
   ];
 
@@ -93,6 +129,12 @@
     );
   };
 
+  // Captions that are used exactly as written in the file name (no abbreviation or hyphen rewriting)
+  const captionFromName = function (filename, plain) {
+    if (!plain) return titleFromName(filename);
+    return filename.replace(/^\d+\.\s*/, "").replace(/\.[^.]+$/, "").trim();
+  };
+
   const sections = sectionSources.slice().sort(function (a, b) {
     return toOrder(b.folderName) - toOrder(a.folderName);
   });
@@ -125,8 +167,8 @@
     const filename = orderedFiles[currentIndex];
     image.src = imageUrl(activeSection.folderPath, filename);
     image.decoding = "async";
-    image.alt = titleFromName(filename);
-    caption.textContent = titleFromName(filename);
+    image.alt = captionFromName(filename, activeSection.plainCaptions);
+    caption.textContent = image.alt;
 
     prevBtn.disabled = currentIndex === 0;
     nextBtn.disabled = currentIndex === orderedFiles.length - 1;
@@ -192,7 +234,7 @@
     root.appendChild(item);
 
     summary.addEventListener("click", function () {
-      openModal({ folderName: sectionData.folderName, folderPath: sectionData.folderPath, orderedFiles: orderedFiles });
+      openModal({ folderName: sectionData.folderName, folderPath: sectionData.folderPath, plainCaptions: sectionData.plainCaptions, orderedFiles: orderedFiles });
     });
   });
 
