@@ -53,6 +53,7 @@
       folderPath: "gallery/1. nysc journey",
       plainCaptions: true,
       files: [
+        "0. The entrance gate of my PPA school.webp",
         "1. Taking the students Basic Science.webp",
         "2. Engaging the students thoroughly.webp",
         "3. Was not all work.webp",
