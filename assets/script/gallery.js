@@ -238,12 +238,13 @@
     });
   });
 
-  // gallery.html#airvolt opens the AirVolt photos directly
-  if (window.location.hash === "#airvolt") {
-    const airvolt = Array.from(root.querySelectorAll(".gallery-summary")).find(function (button) {
-      return button.textContent.includes("AirVolt");
+  // gallery.html#airvolt or #nysc opens that section's photos directly
+  const hashSections = { "#airvolt": "AirVolt", "#nysc": "NYSC" };
+  if (hashSections[window.location.hash]) {
+    const match = Array.from(root.querySelectorAll(".gallery-summary")).find(function (button) {
+      return button.textContent.includes(hashSections[window.location.hash]);
     });
-    if (airvolt) airvolt.click();
+    if (match) match.click();
   }
 
   prevBtn.addEventListener("click", function () {
